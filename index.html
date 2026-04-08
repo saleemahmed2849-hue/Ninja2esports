@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NINJA ESPORTS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  TOAST CONTAINER                               -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  SPLASH SCREEN                                 -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="splash" class="splash">
+  <img src="https://image2url.com/r2/default/images/1775382517598-be476e23-be79-44a5-b7e5-81e5c3808a4b.png"
+       alt="Ninja Esports" class="splash-logo"
+       onerror="this.style.display='none'" />
+  <div class="splash-title">NINJA ESPORTS</div>
+  <div class="splash-spinner"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  AUTH SCREEN                                   -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="auth-screen" class="auth-screen hidden">
+  <img src="https://image2url.com/r2/default/images/1775382517598-be476e23-be79-44a5-b7e5-81e5c3808a4b.png"
+       alt="Logo" class="auth-logo" onerror="this.style.display='none'" />
+  <div class="auth-title">NINJA ESPORTS</div>
+  <div id="auth-subtitle" class="auth-subtitle">Sign in to your account</div>
+  <div class="auth-card">
+    <div id="auth-error" class="error-msg hidden"></div>
+    <div class="form-group">
+      <label class="form-label">Player Name</label>
+      <input id="auth-name" class="form-input" placeholder="Enter your name" autocomplete="off" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">WhatsApp Number</label>
+      <input id="auth-whatsapp" class="form-input" placeholder="03XXXXXXXXX" type="tel" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input id="auth-password" class="form-input" placeholder="Enter password" type="password" />
+    </div>
+    <button id="auth-submit" class="btn btn-gold btn-full">Sign In</button>
+    <div class="auth-switch">
+      <span id="auth-switch-text">Don't have an account?</span>
+      <span id="auth-switch-link" onclick="toggleAuthMode()"> Register</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  MAIN APP                                      -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="main-app" class="app-shell hidden">
+
+  <!-- Header -->
+  <div class="header" id="main-header">
+    <div class="header-logo" id="header-logo">NINJA ESPORTS</div>
+    <a href="https://wa.me/923168951240" target="_blank" rel="noopener noreferrer"
+       class="btn btn-green btn-sm" style="font-size:11px;padding:6px 10px;text-decoration:none;">
+      📞 Support
+    </a>
+    <div class="header-balance">
+      <span class="balance-label">Balance</span>
+      <span class="balance-value" id="header-coins">🪙 0</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content" id="main-content">
+
+    <!-- HOME TAB -->
+    <div id="tab-home" class="tab-content">
+      <div class="home-screen">
+        <a href="https://wa.me/923168951240" target="_blank" rel="noopener noreferrer" class="support-btn">
+          📱 Admin WhatsApp Support: 03168951240
+        </a>
+        <div class="section-title">Game Modes</div>
+        <div class="game-modes-grid">
+          <div class="game-mode-card" onclick="openMatchList('BR_SOLO')">
+            <span class="game-mode-icon">🎯</span>
+            <span class="game-mode-name">BR SOLO</span>
+            <span class="game-mode-desc">Battle Royale Solo</span>
+          </div>
+          <div class="game-mode-card" onclick="openMatchList('CS_2V2')">
+            <span class="game-mode-icon">⚔️</span>
+            <span class="game-mode-name">CS 2V2</span>
+            <span class="game-mode-desc">Clash Squad 2v2</span>
+          </div>
+          <div class="game-mode-card" onclick="openMatchList('BR_2V2')">
+            <span class="game-mode-icon">🏆</span>
+            <span class="game-mode-name">BR 2V2</span>
+            <span class="game-mode-desc">Battle Royale 2v2</span>
+          </div>
+          <div class="game-mode-card" onclick="openMatchList('LONEWOLF_2V2')">
+            <span class="game-mode-icon">🐺</span>
+            <span class="game-mode-name">LONEWOLF 2V2</span>
+            <span class="game-mode-desc">Lone Wolf 2v2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATCH LIST TAB -->
+    <div id="tab-match-list" class="tab-content hidden">
+      <div class="match-list-header">
+        <div class="back-btn" onclick="closeMatchList()">←</div>
+        <div>
+          <div class="match-list-title" id="match-list-title">BR SOLO</div>
+          <div id="match-list-count" style="font-size:11px;color:var(--text-muted)">0 matches</div>
+        </div>
+      </div>
+      <div id="match-list-content" class="match-list-content"></div>
+    </div>
+
+    <!-- WALLET TAB -->
+    <div id="tab-wallet" class="tab-content hidden">
+      <div class="wallet-screen">
+        <div class="balance-card">
+          <span class="balance-card-label">Total Balance</span>
+          <span class="balance-card-value" id="wallet-coins">0</span>
+          <span class="balance-card-unit">🪙 COINS &nbsp;·&nbsp; 1 COIN = 1 PKR</span>
+        </div>
+        <!-- Deposit -->
+        <div class="wallet-section deposit-section">
+          <div class="wallet-section-title red">💳 Deposit Coins</div>
+          <div class="deposit-instructions">
+            IF YOU NEED TO DEPOSIT PLEASE CONTACT ADMIN ON WHATSAPP: <strong>03168951240</strong>.
+            Admin will provide you a Payment ID after receiving your payment.
+            Enter the Payment ID below to add coins.
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment ID</label>
+            <input id="deposit-pid" class="form-input" placeholder="Enter Payment ID from Admin" />
+          </div>
+          <button class="btn btn-red btn-full" onclick="handleDeposit()">Submit for Review</button>
+        </div>
+        <!-- Withdraw -->
+        <div class="wallet-section withdraw-section">
+          <div class="wallet-section-title green">💵 Withdraw Coins</div>
+          <div class="withdraw-method-tabs">
+            <div id="method-ep" class="method-tab active" onclick="setWithdrawMethod('EasyPaisa')">EasyPaisa</div>
+            <div id="method-jc" class="method-tab" onclick="setWithdrawMethod('JazzCash')">JazzCash</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Number</label>
+            <input id="wd-account-no" class="form-input" placeholder="03XXXXXXXXX" type="tel" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Name</label>
+            <input id="wd-account-name" class="form-input" placeholder="Account holder name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Coin Amount (1 Coin = 1 PKR)</label>
+            <input id="wd-coins" class="form-input" placeholder="Enter coins to withdraw" type="number" min="1" />
+          </div>
+          <button class="btn btn-green btn-full" onclick="handleWithdraw()">Request Withdrawal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD TAB -->
+    <div id="tab-leaderboard" class="tab-content hidden">
+      <div class="leaderboard-screen">
+        <div class="section-title">🏆 Top Players</div>
+        <div id="leaderboard-list" class="leaderboard-list"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div id="tab-profile" class="tab-content hidden">
+      <div class="profile-screen">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">N</div>
+          <div class="profile-name" id="profile-name">Player</div>
+          <div class="profile-whatsapp" id="profile-whatsapp">📱 —</div>
+          <div class="profile-balance">Balance: <strong style="color:var(--gold)" id="profile-coins">🪙 0 Coins</strong></div>
+        </div>
+        <a href="https://whatsapp.com/channel/0029Vb7WRSS3mFYFu7NVq83s" target="_blank" rel="noopener noreferrer" class="whatsapp-link">
+          <span>📢 Join WhatsApp Channel</span><span>→</span>
+        </a>
+        <div class="profile-section">
+          <div class="profile-section-header">💵 Withdrawal Records</div>
+          <div class="profile-section-content" id="withdraw-history"></div>
+        </div>
+        <div class="profile-section">
+          <div class="profile-section-header">💳 Deposit History</div>
+          <div class="profile-section-content" id="deposit-history"></div>
+        </div>
+        <div class="profile-section">
+          <div class="profile-section-header">🎮 Tournament History</div>
+          <div class="profile-section-content" id="tournament-history"></div>
+        </div>
+        <button class="btn btn-outline-gold btn-full" onclick="handleLogout()">🚪 Logout</button>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="nav-tab active" id="nav-home" onclick="switchTab('home')">
+      <span class="nav-tab-emoji">🏠</span>
+      <span class="nav-tab-label">Home</span>
+    </button>
+    <button class="nav-tab" id="nav-wallet" onclick="switchTab('wallet')">
+      <span class="nav-tab-emoji">💰</span>
+      <span class="nav-tab-label">My Wallet</span>
+    </button>
+    <button class="nav-tab" id="nav-leaderboard" onclick="switchTab('leaderboard')">
+      <span class="nav-tab-emoji">🏆</span>
+      <span class="nav-tab-label">Leaderboard</span>
+    </button>
+    <button class="nav-tab" id="nav-profile" onclick="switchTab('profile')">
+      <span class="nav-tab-emoji">👤</span>
+      <span class="nav-tab-label">My Profile</span>
+    </button>
+  </div>
+
+</div><!-- /main-app -->
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  MODAL OVERLAY (reused for all modals)         -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+  <div id="modal-box" class="modal" onclick="event.stopPropagation()">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  ADMIN PANEL                                   -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="admin-panel" class="admin-panel hidden">
+  <div class="admin-header">
+    <div class="back-btn" onclick="closeAdmin()">←</div>
+    <div class="admin-title">ADMIN PANEL</div>
+    <div class="admin-badge">RESTRICTED</div>
+  </div>
+  <div class="admin-tabs" id="admin-tabs">
+    <div class="admin-tab active" onclick="switchAdminTab('publish')">Publish Match</div>
+    <div class="admin-tab" onclick="switchAdminTab('matches')">Manage Matches</div>
+    <div class="admin-tab" onclick="switchAdminTab('coins')">Coin Control</div>
+    <div class="admin-tab" onclick="switchAdminTab('leaderboard')">Leaderboard</div>
+    <div class="admin-tab" onclick="switchAdminTab('paymentIds')">Payment IDs</div>
+    <div class="admin-tab" onclick="switchAdminTab('withdrawals')">Withdrawals</div>
+    <div class="admin-tab" onclick="switchAdminTab('users')">Users</div>
+  </div>
+  <div class="admin-content" id="admin-content"></div>
+</div>
+
+<!-- Firebase SDKs (v9 compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
